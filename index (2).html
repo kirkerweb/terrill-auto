@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terrill Complete Auto Care | Salem, MO</title>
+  <meta name="description" content="Honest, fast auto care in Salem, MO. Walk-in oil changes, diagnostics, tune-ups, LifeSafer interlock, and free pickup & delivery within 5 miles. 5.0 rated on CARFAX." />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --green: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 0;
+    }
+
+    .demo-bar {
+      background: var(--amber);
+      color: #111827;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span { color: var(--amber); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-block;
+      background: var(--red);
+      color: #fff !important;
+      padding: 0.68rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.35);
+      color: #fff !important;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    .btn-dark {
+      background: var(--navy);
+      color: #fff !important;
+    }
+    .btn-dark:hover { background: var(--navy-light); }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%);
+      color: #fff;
+      padding: 3.75rem 1.25rem 3.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.07rem;
+      margin-bottom: 1.5rem;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 1.5rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      color: var(--amber);
+      margin-bottom: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.94rem;
+      gap: 1rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: #94a3b8; }
+    .info-row strong { color: #fff; text-align: right; }
+
+    .trust-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+    .trust-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .trust-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.85rem;
+      max-width: 660px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .specials-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .specials-box h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+    .specials-box p { color: #cbd5e1; margin-bottom: 1.25rem; }
+
+    .perk-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .perk-list li {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.94rem;
+    }
+    .perk-list strong { color: var(--amber); }
+
+    /* Photo Ready Slots */
+    .photo-slot {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      color: #334155;
+    }
+    .photo-slot .icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.45rem;
+    }
+    .photo-slot strong {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .photo-slot span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .quote-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+    .stars { color: var(--amber); font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .quote-card p { font-style: italic; color: var(--text); margin-bottom: 0.65rem; }
+    .quote-card small { color: var(--muted); font-weight: 600; }
+
+    /* Appointment Form */
+    .form-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .field {
+      margin-bottom: 0.9rem;
+    }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #f8fafc;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      background: #fff;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #78350f;
+    }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--red); }
+
+    .form-confirm {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-top: 1rem;
+      font-size: 0.93rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+    details.faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--red);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 290px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    .detail-item {
+      margin-bottom: 0.85rem;
+      font-size: 0.97rem;
+    }
+    .detail-item strong { display: block; color: var(--navy); }
+    .detail-item a { color: var(--red); font-weight: 700; text-decoration: none; }
+
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.88rem;
+    }
+
+    /* Sticky Mobile Call Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding: 0.65rem 0.9rem;
+      z-index: 60;
+      gap: 0.65rem;
+    }
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      body { padding-bottom: 70px; }
+      .hero-inner, .grid-3, .grid-2, .specials-box, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .trust-inner { grid-template-columns: repeat(2, 1fr); }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    LOCAL WEBSITE DEMO PREVIEW — Built for Terrill Complete Auto Care (Salem, MO)
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">Terrill <span>Complete Auto Care</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#specials">Specials</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#request">Book / Callback</a>
+        <a href="#faq">FAQ</a>
+        <a href="tel:5737295761" class="btn">Call (573) 729-5761</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">★★★★★ 5.0 Rated on CARFAX · Salem, Missouri</div>
+        <h1>Honest, Fast Auto Care Right Here in Salem.</h1>
+        <p>
+          Over 150 years of combined experience keeping Dent County on the road.
+          Stop in for fast oil changes with no appointment needed, or ask about our
+          <strong>free vehicle pickup &amp; delivery within 5 miles of town</strong>.
+        </p>
+        <div class="hero-cta">
+          <a href="#request" class="btn">Request Service / Callback</a>
+          <a href="tel:5737295761" class="btn btn-outline">Call (573) 729-5761</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Shop Info at a Glance</h3>
+        <div class="info-row">
+          <span>Address</span>
+          <strong>307 E Scenic Rivers Blvd<br />Salem, MO 65560</strong>
+        </div>
+        <div class="info-row">
+          <span>Phone</span>
+          <strong>(573) 729-5761</strong>
+        </div>
+        <div class="info-row">
+          <span>Hours</span>
+          <strong>Mon – Fri: 8 AM – 5 PM<br />Sat – Sun: Closed</strong>
+        </div>
+        <div class="info-row">
+          <span>Oil Changes</span>
+          <strong>No Appointment Needed</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <strong>5.0 ★</strong>
+        <span>62 Verified CARFAX Reviews</span>
+      </div>
+      <div class="trust-item">
+        <strong>150+ Yrs</strong>
+        <span>Combined Staff Experience</span>
+      </div>
+      <div class="trust-item">
+        <strong>Free Pickup</strong>
+        <span>Within 5 Miles of Salem</span>
+      </div>
+      <div class="trust-item">
+        <strong>10th Free</strong>
+        <span>Oil Change Loyalty Program</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2 class="section-title">What We Do</h2>
+    <p class="section-sub">Straightforward auto maintenance and repair done right the first time, with fair pricing and clear communication.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Fast Full-Service Oil Changes</h3>
+        <p>No appointment necessary. Every full-service oil change includes checking your fluids, air filter, battery, and tire pressure so you leave road-ready.</p>
+      </div>
+      <div class="card">
+        <h3>Diagnostics &amp; Tune-Ups</h3>
+        <p>Check-engine light on or running rough? Our experienced techs track down the real issue without guessing or upselling work you don't need.</p>
+      </div>
+      <div class="card">
+        <h3>Free Pickup &amp; Delivery</h3>
+        <p>Stuck at work or home? We'll pick up your vehicle and drop it right back off anywhere within 5 miles of Salem.</p>
+      </div>
+      <div class="card">
+        <h3>General Auto Repair</h3>
+        <p>From routine maintenance to mechanical repairs, our shop backs every job with over 150 years of combined hands-on automotive experience.</p>
+      </div>
+      <div class="card">
+        <h3>LifeSafer Ignition Interlock</h3>
+        <p>Authorized local LifeSafer ignition-interlock installation and service right here in Salem — no need to drive out of town.</p>
+      </div>
+      <div class="card">
+        <h3>Hometown Honest Service</h3>
+        <p>Locally owned and operated in Salem, MO. We tell you what your vehicle actually needs, quote it fairly, and stand behind our work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="specials" style="padding-top: 0;">
+    <div class="specials-box">
+      <div>
+        <h2>Weekly Specials &amp; Customer Rewards</h2>
+        <p>We appreciate our Salem neighbors. Stop in on our weekly discount days or join our oil change loyalty program to save every visit.</p>
+        <a href="#request" class="btn">Request Service or Ask</a>
+      </div>
+      <ul class="perk-list">
+        <li><strong>Loyalty Program:</strong> After 10 oil changes, your next oil change is FREE.</li>
+        <li><strong>Monthly Drawing:</strong> Oil-change customers are entered to win a $50 gift certificate.</li>
+        <li><strong>Tuesday &amp; Wednesday:</strong> Ladies Day on Tuesdays · Seniors Day on Wednesdays.</li>
+        <li><strong>All Week Discounts:</strong> Thank-you discounts for Military &amp; School Employees.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top: 0;">
+    <h2 class="section-title">What Salem Drivers Say</h2>
+    <p class="section-sub">Rated 5.0 stars across 62 verified CARFAX reviews and 4.6 stars across 105 Birdeye reviews.</p>
+
+    <div class="grid-3">
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"They do what they say, they do it well, and they are fair with their pricing."</p>
+        <small>— Verified Local Customer</small>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"Picked up and dropped off vehicle from my place of work."</p>
+        <small>— Verified Local Customer</small>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★★★</div>
+        <p>"Locally owned and operated… a staff of faith who believes in Christian values."</p>
+        <small>— Verified Local Customer</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos" style="padding-top: 0;">
+    <h2 class="section-title">Inside the Shop</h2>
+    <p class="section-sub">Ready for your real shop and crew photos before launch so Salem drivers recognize your storefront right away.</p>
+    <div class="grid-3">
+      <div class="photo-slot">
+        <div class="icon">🏪</div>
+        <strong>Storefront &amp; Service Bays</strong>
+        <span>Your real Scenic Rivers Blvd shop photo goes here</span>
+      </div>
+      <div class="photo-slot">
+        <div class="icon">🔧</div>
+        <strong>Meet the Team</strong>
+        <span>Photo of your crew (150+ years combined experience)</span>
+      </div>
+      <div class="photo-slot">
+        <div class="icon">🚗</div>
+        <strong>Fast Oil Change Bay</strong>
+        <span>Real customer-ready bay &amp; waiting area photo</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="request" style="padding-top: 0;">
+    <h2 class="section-title">Request Service or a Quick Callback</h2>
+    <p class="section-sub">Need a quote, diagnostics, or free 5-mile pickup? Send your info anytime — even after hours — and the shop can call you right back.</p>
+
+    <div class="grid-2">
+      <div class="form-wrap">
+        <form id="serviceForm">
+          <div class="form-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="custName">Your Name *</label>
+              <input id="custName" type="text" placeholder="e.g. Mike Johnson" required />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="custPhone">Phone Number *</label>
+              <input id="custPhone" type="tel" placeholder="(573) 555-0199" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="custVehicle">Vehicle (Year / Make / Model)</label>
+              <input id="custVehicle" type="text" placeholder="e.g. 2019 Ford F-150" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="custService">Service Needed</label>
+              <select id="custService">
+                <option>Full-Service Oil Change</option>
+                <option>Diagnostics / Check-Engine Light</option>
+                <option>Tune-Up &amp; Maintenance</option>
+                <option>General Auto Repair</option>
+                <option>LifeSafer Ignition Interlock</option>
+                <option>Other / Ask a Question</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="custNotes">Preferred Day or Notes</label>
+            <textarea id="custNotes" rows="3" placeholder="Tell us what's going on or when you'd like to bring it in..."></textarea>
+          </div>
+
+          <label class="check-row">
+            <input id="custPickup" type="checkbox" />
+            <span>I'd like to ask about Free Pickup &amp; Delivery (within 5 miles of Salem)</span>
+          </label>
+
+          <button type="submit" class="btn" style="width: 100%; padding: 0.85rem;">Send Service Request</button>
+
+          <div id="formConfirm" class="form-confirm"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Visit or Call the Shop</h3>
+        <div class="detail-item">
+          <strong>Address</strong>
+          307 E Scenic Rivers Blvd, Salem, MO 65560
+        </div>
+        <div class="detail-item">
+          <strong>Phone</strong>
+          <a href="tel:5737295761">(573) 729-5761</a>
+        </div>
+        <div class="detail-item">
+          <strong>Hours</strong>
+          Mon – Fri: 8:00 AM – 5:00 PM · Sat – Sun: Closed
+        </div>
+        <a href="https://maps.google.com/?q=307+E+Scenic+Rivers+Blvd+Salem+MO+65560" target="_blank" rel="noopener" class="btn btn-dark" style="margin-top:0.25rem;">Open in Google Maps</a>
+
+        <iframe
+          class="map-frame"
+          title="Terrill Complete Auto Care Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=307+E+Scenic+Rivers+Blvd+Salem+MO+65560&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 0;">
+    <h2 class="section-title">Common Questions</h2>
+    <p class="section-sub">Quick answers for Salem drivers before you stop in.</p>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Do I need an appointment for an oil change?</summary>
+        <p>No appointment necessary! Stop by Monday through Friday between 8:00 AM and 5:00 PM for a fast full-service oil change that also checks your fluids, air filter, battery, and tire pressure.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does free vehicle pickup and delivery work?</summary>
+        <p>If your home or workplace is within 5 miles of Salem, call us at (573) 729-5761 or check the pickup box in the request form above to arrange free pickup and drop-off.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What weekly specials and discounts do you offer?</summary>
+        <p>Tuesday is Ladies Day, Wednesday is Seniors Day, and Military and School Employees receive discounts all week. Plus, after 10 oil changes your next one is free, and oil-change customers are entered into a monthly $50 gift certificate drawing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you install LifeSafer ignition interlocks?</summary>
+        <p>Yes — Terrill Complete Auto Care is a local LifeSafer ignition-interlock installer right here in Salem. Call (573) 729-5761 to schedule your installation or service.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Terrill Complete Auto Care · 307 E Scenic Rivers Blvd, Salem, MO 65560 · (573) 729-5761
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:5737295761" style="background: var(--red); color: #fff;">Call Now</a>
+    <a href="#request" style="background: var(--amber); color: #111827;">Request Service</a>
+  </div>
+
+  <script>
+    document.getElementById("serviceForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const vehicle = document.getElementById("custVehicle").value.trim() || "your vehicle";
+      const service = document.getElementById("custService").value;
+      const pickup = document.getElementById("custPickup").checked;
+      const box = document.getElementById("formConfirm");
+
+      box.innerHTML =
+        "<strong>Preview Request Ready!</strong><br />" +
+        "Thanks, " + name + " — your request for <strong>" + service + "</strong> (" + vehicle + ")" +
+        (pickup ? " with <strong>Free 5-Mile Pickup</strong>" : "") +
+        " is formatted for callback at <strong>" + phone + "</strong>.<br /><br />" +
+        "<small><em>Demo preview note: When this site goes live for Terrill Complete Auto Care, submitting this form sends an instant email or text directly to the shop desk.</em></small>";
+      box.style.display = "block";
+    });
+  </script>
+</body>
+</html>
